@@ -1,16 +1,23 @@
 import { CalendarDays, Sparkles, Trophy } from 'lucide-react';
 
-import { useAuth } from '@/features/auth/AuthProvider';
+import { useProfile } from '@/features/profile/useProfile';
+import { DEPARTMENT_LABELS } from '@/features/profile/types';
 
 export function DashboardPage() {
-  const { user } = useAuth();
+  const { state } = useProfile();
+  const profile = state.status === 'ready' ? state.profile : null;
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-ink">
-          Willkommen{user?.email ? `, ${user.email.split('@')[0]}` : ''} 👋
+          Willkommen{profile ? `, ${profile.display_name}` : ''} 👋
         </h1>
+        {profile && (
+          <p className="mt-0.5 text-xs uppercase tracking-wide text-ink-subtle">
+            {DEPARTMENT_LABELS[profile.department]}
+          </p>
+        )}
         <p className="mt-1 text-sm text-ink-muted">
           Hier laufen Spielplan, deine Tipps und das Live-Ranking zusammen.
         </p>

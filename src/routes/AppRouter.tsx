@@ -2,8 +2,10 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute';
+import { RequireProfile } from '@/components/layout/RequireProfile';
 import { AuthCallbackPage } from '@/features/auth/AuthCallbackPage';
 import { LoginPage } from '@/features/auth/LoginPage';
+import { OnboardingPage } from '@/features/profile/OnboardingPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { MatchesPage } from '@/pages/MatchesPage';
 import { RankingPage } from '@/pages/RankingPage';
@@ -20,9 +22,20 @@ export function AppRouter() {
       <Route path="/privacy" element={<PrivacyPage />} />
 
       <Route
+        path="/onboarding"
         element={
           <ProtectedRoute>
-            <AppLayout />
+            <OnboardingPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        element={
+          <ProtectedRoute>
+            <RequireProfile>
+              <AppLayout />
+            </RequireProfile>
           </ProtectedRoute>
         }
       >
